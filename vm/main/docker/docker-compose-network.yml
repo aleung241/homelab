@@ -4,6 +4,7 @@ services:
     container_name: nginx
     volumes:
       - ${DOCKER_DIRECTORY_BASE_PATH}/nginx/etc/nginx:/etc/nginx
+      - ${DOCKER_DIRECTORY_BASE_PATH}/nginx/log:/var/log/nginx
       - ${DOCKER_DIRECTORY_BASE_PATH}/nginx/etc/nginx-index:/opt/index
       - ${DOCKER_DIRECTORY_BASE_PATH}/nginx/etc/nginx-access:/etc/apache2
       - ${DOCKER_DIRECTORY_BASE_PATH}/letsencrypt/etc/letsencrypt:/letsencrypt

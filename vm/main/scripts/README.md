@@ -12,6 +12,7 @@ chmod u+x /opt/scripts/*.sh
 | Script | Description | Trigger |
 |---|---|---|
 | `backup.sh` | Rsyncs key directories to a local backup folder, creates zstd-compressed tarballs on the NAS, then uploads to Google Drive via rclone | Cron |
+| `nginx-log-rotate.sh` | Copy-and-truncate rotation for nginx's per-site logs in `/opt/docker/nginx/log`; keeps the dated copies 14 days. Never signals nginx | Cron |
 | `todrive.sh` | Interactive rclone upload to Google Drive. Prompts for folder selection and transfer count | Manual |
 | `start-all-docker.sh` | Pulls all images and starts all containers via `docker compose` | Manual |
 
