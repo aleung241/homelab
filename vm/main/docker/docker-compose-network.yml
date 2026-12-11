@@ -143,3 +143,19 @@ services:
     extends:
       file: common.yaml
       service: common
+
+  crowdsec:
+    image: crowdsecurity/crowdsec:v1.8.2
+    container_name: crowdsec
+    environment:
+      TZ: ${TIMEZONE}
+      COLLECTIONS: "crowdsecurity/linux crowdsecurity/nginx"
+      DISABLE_ONLINE_API: "true"
+    volumes:
+      - ${DOCKER_DIRECTORY_BASE_PATH}/crowdsec:/etc/crowdsec
+      - ${DOCKER_DIRECTORY_BASE_PATH}/crowdsec/data:/var/lib/crowdsec/data
+      - ${DOCKER_DIRECTORY_BASE_PATH}/nginx/log:/var/log/nginx:ro
+      - /var/log:/host/var/log:ro
+    extends:
+      file: common.yaml
+      service: common
