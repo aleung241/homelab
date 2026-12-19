@@ -1,6 +1,6 @@
 services:
   firefly-iii:
-    image: fireflyiii/core:version-6.7.9
+    image: fireflyiii/core:version-6.7.21
     container_name: firefly-iii-core
     hostname: firefly-iii
     depends_on:
@@ -27,7 +27,7 @@ services:
       service: common
 
   firefly-iii-importer:
-    image: fireflyiii/data-importer:version-2.3.5
+    image: fireflyiii/data-importer:version-2.3.12
     container_name: firefly-iii-importer
     hostname: firefly-iii-importer
     depends_on:
