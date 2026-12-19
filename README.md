@@ -28,7 +28,7 @@ extends:
   service: common   # or hotio for hotio images. hotio service template also extends base.
 ```
 
-This provides restart policy, logging config, and pullio labels to all services without repetition. The `common.yaml` file uses a `.yaml` extension so it isn't picked up by the `find *.yml` glob.
+This provides restart policy and logging config to all services without repetition. The `common.yaml` file uses a `.yaml` extension so it isn't picked up by the `find *.yml` glob.
 
 ## Environment variables
 
@@ -100,17 +100,8 @@ docker system prune -a
 
 ## Auto-updates
 
-Docker images are automatically pulled and containers updated via [pullio](https://hotio.dev/pullio/).  
-`pullio` is activated on docker services by labels:
-```yaml
-labels:
-  - "org.hotio.pullio.notify=true"
-  - "org.hotio.pullio.update=true"
-  - "org.hotio.pullio.discord.webhook=${PULLIO_DISCORD_WEBHOOK}"
-```
-These labels are conveniently placed in the common service template in `common.yaml`, which are used in almost all docker services in this repo.
-
-Usage:
-```bash
-pullio --parallel 12
-```
+There are none. Image updates are **detected, not applied**: [drydock](https://getdrydock.com)
+runs notify-only (a read-only socket proxy and no action triggers) on `main` with an agent on
+`plex-new`, and reports available updates. The `org.hotio.pullio.*` labels were removed from
+`common.yaml`, so [pullio](https://hotio.dev/pullio/) no longer acts on these services — apply
+version bumps by hand.

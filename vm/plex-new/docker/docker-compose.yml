@@ -26,6 +26,8 @@ services:
   autopulse:
     image: ghcr.io/dan-online/autopulse@sha256:f57d1e68f9aa638b251d5bbd7e7193b58b5c28178916ce7a3e1b99ca9b93c997
     container_name: autopulse
+    labels:
+      - "dd.tag.include=" # opt-out: digest-pinned image
     environment:
       TZ: ${TIMEZONE}
       PUID: ${DEFAULT_USER}

@@ -120,6 +120,8 @@ services:
   sockpuppetbrowser:
     image: dgtlmoon/sockpuppetbrowser@sha256:6f681d418f1fb4215ce3720968790b63fdd2385a087bafd90e37a812f16e66da
     container_name: sockpuppetbrowser
+    labels:
+      - "dd.tag.include=" # opt-out: digest-pinned image
     cap_add:
       - SYS_ADMIN
     environment:

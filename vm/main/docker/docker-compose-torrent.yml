@@ -13,6 +13,8 @@ services:
   qbittorrent:
     image: ghcr.io/hotio/qbittorrent:release-5.1.4
     container_name: qbittorrent
+    labels:
+      - "dd.tag.include="
     environment:
       WEBUI_PORTS: 8081
     volumes:
@@ -29,6 +31,8 @@ services:
   qbittorrent-dlc:
     image: ghcr.io/hotio/qbittorrent:release-5.1.4
     container_name: qbittorrent-dlc
+    labels:
+      - "dd.tag.include="
     environment:
       WEBUI_PORTS: 8083
     volumes:
@@ -45,6 +49,8 @@ services:
   qbittorrent-m:
     image: ghcr.io/hotio/qbittorrent:release-5.1.4
     container_name: qbittorrent-m
+    labels:
+      - "dd.tag.include="
     environment:
       WEBUI_PORTS: 8084
     volumes:
@@ -61,6 +67,8 @@ services:
   qbittorrent-lts:
     image: ghcr.io/hotio/qbittorrent:release-5.1.4
     container_name: qbittorrent-lts
+    labels:
+      - "dd.tag.include="
     environment:
       WEBUI_PORTS: 8085
     volumes:
@@ -77,6 +85,8 @@ services:
   qbittorrent-anime:
     image: ghcr.io/hotio/qbittorrent:release-5.1.4
     container_name: qbittorrent-anime
+    labels:
+      - "dd.tag.include="
     network_mode: service:wireguard-client
     depends_on:
       - wireguard-client
