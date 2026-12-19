@@ -1,6 +1,6 @@
 services:
   bookstack:
-    image: lscr.io/linuxserver/bookstack:v26.09.3-ls299
+    image: lscr.io/linuxserver/bookstack:v26.12.1-ls306
     container_name: bookstack
     depends_on:
       - bookstack_db
