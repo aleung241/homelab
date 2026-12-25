@@ -15,7 +15,7 @@ services:
       service: common
 
   firefly-iii-db:
-    image: mariadb:12.3.3
+    image: mariadb:12.3.4
     container_name: firefly-iii-db
     hostname: firefly-iii-db
     env_file:
